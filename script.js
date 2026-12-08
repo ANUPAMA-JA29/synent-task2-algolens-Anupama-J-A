@@ -16,6 +16,8 @@ const elements = {
   workspaceTitle: document.querySelector("#workspaceTitle"),
   workspaceSubtitle: document.querySelector("#workspaceSubtitle"),
   complexityStat: document.querySelector(".stats-row .stat-card:last-child strong"),
+  codeFilename: document.querySelector("#codeFilename"),
+  algorithmCode: document.querySelector("#algorithmCode"), 
   arrayArea: document.querySelector("#arrayArea"),
   customInput: document.querySelector("#customInput"),
   stageMessage: document.querySelector("#stageMessage"),
@@ -50,7 +52,7 @@ async function loadAppData() {
 
     // Load category cards from JSON
     renderCategories(state.data.categories);
-
+  
     // Select the first algorithm from JSON
     state.currentAlgorithm = state.data.algorithms?.[0];
 
@@ -60,6 +62,7 @@ async function loadAppData() {
 
     // Update the workspace information
     renderAlgorithmInfo(state.currentAlgorithm);
+renderAlgorithmCode(state.currentAlgorithm);   
 
     // Start with the default array
     startNewArray(state.original);
@@ -70,6 +73,48 @@ async function loadAppData() {
 
     console.error(error);
   }
+}
+
+function renderAlgorithmCode(algorithm) {
+  elements.codeFilename.textContent = algorithm.code.filename;
+  elements.algorithmCode.innerHTML = "";
+
+  algorithm.code.lines.forEach((line) => {
+    const lineElement = document.createElement("span");
+
+    lineElement.className = "code-line";
+    lineElement.dataset.line = line.number;
+
+    const lineNumber = document.createElement("span");
+    lineNumber.className = "line-number";
+    lineNumber.textContent = line.number;
+
+    const codeText = document.createElement("span");
+    codeText.className = "code-text";
+
+    // Highlight JavaScript keywords and booleans
+    const parts = line.text.split(
+      /(\bfunction\b|\bconst\b|\blet\b|\bfor\b|\bif\b|\breturn\b|\bbreak\b|\bfalse\b|\btrue\b)/
+    );
+
+    parts.forEach((part) => {
+      const span = document.createElement("span");
+
+      if (["function", "const", "let", "for", "if", "return", "break"].includes(part)) {
+        span.className = "code-keyword";
+      } else if (["true", "false"].includes(part)) {
+        span.className = "code-boolean";
+      }
+
+      span.textContent = part;
+      codeText.appendChild(span);
+    });
+
+    lineElement.appendChild(lineNumber);
+    lineElement.appendChild(codeText);
+
+    elements.algorithmCode.appendChild(lineElement);
+  });
 }
 
 
