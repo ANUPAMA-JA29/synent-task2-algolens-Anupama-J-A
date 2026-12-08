@@ -7,11 +7,15 @@ const state = {
   currentStep: 0,
   timer: null,
   isPlaying: false,
-  data: null
+  data: null,
+  currentAlgorithm: null
 };
 
 const elements = {
   categoryGrid: document.querySelector("#categoryGrid"),
+  workspaceTitle: document.querySelector("#workspaceTitle"),
+  workspaceSubtitle: document.querySelector("#workspaceSubtitle"),
+  complexityStat: document.querySelector(".stats-row .stat-card:last-child strong"),
   arrayArea: document.querySelector("#arrayArea"),
   customInput: document.querySelector("#customInput"),
   stageMessage: document.querySelector("#stageMessage"),
@@ -33,18 +37,58 @@ const elements = {
   speedSelect: document.querySelector("#speedSelect")
 };
 
+
 async function loadAppData() {
   try {
     const response = await fetch("./data.json");
-    if (!response.ok) throw new Error("Could not load data.json");
+
+    if (!response.ok) {
+      throw new Error("Could not load data.json");
+    }
+
     state.data = await response.json();
+
+    // Load category cards from JSON
     renderCategories(state.data.categories);
+
+    // Select the first algorithm from JSON
+    state.currentAlgorithm = state.data.algorithms?.[0];
+
+    if (!state.currentAlgorithm) {
+      throw new Error("No algorithms found in data.json");
+    }
+
+    // Update the workspace information
+    renderAlgorithmInfo(state.currentAlgorithm);
+
+    // Start with the default array
     startNewArray(state.original);
+
   } catch (error) {
-    elements.categoryGrid.innerHTML = "<p class='load-error'>Couldn't load the app data. Please run this project with Live Server.</p>";
+    elements.categoryGrid.innerHTML =
+      "<p class='load-error'>Couldn't load the app data. Please run this project with Live Server.</p>";
+
     console.error(error);
   }
 }
+
+
+function renderAlgorithmInfo(algorithm) {
+  elements.workspaceTitle.textContent =
+    `${algorithm.name} playground`;
+
+  elements.workspaceSubtitle.textContent =
+    algorithm.description;
+
+  elements.complexityStat.textContent =
+    algorithm.complexity.worst;
+
+  const quickFact = document.querySelector(".quick-fact p");
+
+  quickFact.innerHTML =
+    `<strong>Algorithm note</strong><br>${algorithm.description}`;
+}
+
 
 function renderCategories(categories) {
   elements.categoryGrid.innerHTML = categories.map((category) => {
