@@ -18,6 +18,9 @@ const elements = {
   complexityStat: document.querySelector(".stats-row .stat-card:last-child strong"),
   codeFilename: document.querySelector("#codeFilename"),
   algorithmCode: document.querySelector("#algorithmCode"), 
+  codeCurrentLine: document.querySelector("#codeCurrentLine"),
+  codeExplanationTitle: document.querySelector("#codeExplanationTitle"),
+  codeExplanationText: document.querySelector("#codeExplanationText"),
   arrayArea: document.querySelector("#arrayArea"),
   customInput: document.querySelector("#customInput"),
   stageMessage: document.querySelector("#stageMessage"),
@@ -118,6 +121,34 @@ function renderAlgorithmCode(algorithm) {
 }
 
 
+function renderCodeProgress(lineNumber) {
+  // Find the corresponding line in data.json
+  const codeLine = state.currentAlgorithm.code.lines.find(
+    (line) => line.number === lineNumber
+  );
+
+  if (!codeLine) return;
+
+  // Remove the previous highlight
+  document.querySelectorAll(".code-line").forEach((line) => {
+    line.classList.remove("active");
+  });
+
+  // Highlight the current source-code line
+  const activeLine = elements.algorithmCode.querySelector(
+    `[data-line="${lineNumber}"]`
+  );
+
+  if (activeLine) {
+    activeLine.classList.add("active");
+  }
+
+  // Update the explanation panel
+  elements.codeCurrentLine.textContent = `LINE ${lineNumber}`;
+  elements.codeExplanationTitle.textContent = `Line ${lineNumber}`;
+  elements.codeExplanationText.textContent = codeLine.explanation;
+}
+
 function renderAlgorithmInfo(algorithm) {
   elements.workspaceTitle.textContent =
     `${algorithm.name} playground`;
@@ -177,6 +208,7 @@ function createBubbleSortSteps(values) {
   const array = [...values];
   const steps = [{
     array: [...array],
+     codeLine: 1,
     comparing: [],
     sorted: [],
     comparisons: 0,
@@ -200,6 +232,7 @@ function createBubbleSortSteps(values) {
 
       steps.push({
         array: [...array],
+        codeLine: 6,
         comparing: [index, index + 1],
         sorted: Array.from({ length: pass }, (_, i) => array.length - 1 - i),
         comparisons,
@@ -219,6 +252,7 @@ function createBubbleSortSteps(values) {
 
         steps.push({
           array: [...array],
+          codeLine: 7,
           comparing: [index, index + 1],
           sorted: Array.from({ length: pass }, (_, i) => array.length - 1 - i),
           comparisons,
@@ -231,6 +265,7 @@ function createBubbleSortSteps(values) {
         steps.push({
           array: [...array],
           comparing: [index, index + 1],
+          codeLine: 6,
           sorted: Array.from({ length: pass }, (_, i) => array.length - 1 - i),
           comparisons,
           swaps,
@@ -247,6 +282,7 @@ function createBubbleSortSteps(values) {
 
   steps.push({
     array: [...array],
+    codeLine: 13,
     comparing: [],
     sorted: Array.from({ length: array.length }, (_, i) => i),
     comparisons,
@@ -272,7 +308,8 @@ function startNewArray(values) {
 function renderCurrentStep() {
   const step = state.steps[state.currentStep];
   if (!step) return;
-
+    // Synchronize source-code highlighting with the current step
+  renderCodeProgress(step.codeLine);
   elements.arrayArea.innerHTML = step.array.map((value, index) => {
     const isComparing = step.comparing.includes(index);
     const isSorted = step.sorted.includes(index);

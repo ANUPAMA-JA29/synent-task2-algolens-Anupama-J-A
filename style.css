@@ -460,3 +460,12 @@ h2 { font: 900 clamp(24px, 3vw, 34px)/1.15 "Nunito", sans-serif; letter-spacing:
     padding: 0 12px;
   }
 }
+.code-line.active {
+  background: #e5f3ff;
+  border-left: 3px solid var(--blue);
+}
+
+.code-line.active .line-number {
+  color: var(--blue-dark);
+  font-weight: 800;
+}
