@@ -1,0 +1,77 @@
+{
+  "categories": [
+    {
+      "id": "sorting",
+      "icon": "\u2195",
+      "title": "Sorting",
+      "description": "Watch numbers compare, swap, and find their place.",
+      "color": "blue",
+      "status": "available",
+      "target": "workspace"
+    },
+    {
+      "id": "searching",
+      "icon": "\u2315",
+      "title": "Searching",
+      "description": "Follow the clues to find the value you're looking for.",
+      "color": "mint",
+      "status": "coming",
+      "target": "#"
+    },
+    {
+      "id": "trees",
+      "icon": "\u2442",
+      "title": "Trees",
+      "description": "See how nodes connect, branch out, and move.",
+      "color": "lavender",
+      "status": "coming",
+      "target": "#"
+    },
+    {
+      "id": "graphs",
+      "icon": "\u2723",
+      "title": "Graphs",
+      "description": "Explore paths, connections, and the routes between them.",
+      "color": "peach",
+      "status": "coming",
+      "target": "#"
+    }
+  ],
+  "presets": [
+    {
+      "label": "Easy mix",
+      "values": [
+        5,
+        2,
+        8,
+        1,
+        4
+      ]
+    },
+    {
+      "label": "Nearly sorted",
+      "values": [
+        2,
+        3,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Reverse order",
+      "values": [
+        9,
+        7,
+        5,
+        3,
+        1
+      ]
+    }
+  ],
+  "algorithm": {
+    "name": "Bubble Sort",
+    "description": "Compare neighbouring numbers. If they're in the wrong order, swap them. Keep going until the list is sorted.",
+    "complexity": "O(n\u00b2)"
+  }
+}
