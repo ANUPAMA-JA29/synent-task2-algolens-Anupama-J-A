@@ -1,8 +1,9 @@
+
 {
   "categories": [
     {
       "id": "sorting",
-      "icon": "\u2195",
+      "icon": "↕",
       "title": "Sorting",
       "description": "Watch numbers compare, swap, and find their place.",
       "color": "blue",
@@ -11,7 +12,7 @@
     },
     {
       "id": "searching",
-      "icon": "\u2315",
+      "icon": "⌕",
       "title": "Searching",
       "description": "Follow the clues to find the value you're looking for.",
       "color": "mint",
@@ -20,7 +21,7 @@
     },
     {
       "id": "trees",
-      "icon": "\u2442",
+      "icon": "⑂",
       "title": "Trees",
       "description": "See how nodes connect, branch out, and move.",
       "color": "lavender",
@@ -29,7 +30,7 @@
     },
     {
       "id": "graphs",
-      "icon": "\u2723",
+      "icon": "✣",
       "title": "Graphs",
       "description": "Explore paths, connections, and the routes between them.",
       "color": "peach",
@@ -37,41 +38,118 @@
       "target": "#"
     }
   ],
+
   "presets": [
     {
       "label": "Easy mix",
-      "values": [
-        5,
-        2,
-        8,
-        1,
-        4
-      ]
+      "values": [5, 2, 8, 1, 4]
     },
     {
       "label": "Nearly sorted",
-      "values": [
-        2,
-        3,
-        1,
-        4,
-        5
-      ]
+      "values": [2, 3, 1, 4, 5]
     },
     {
       "label": "Reverse order",
-      "values": [
-        9,
-        7,
-        5,
-        3,
-        1
-      ]
+      "values": [9, 7, 5, 3, 1]
     }
   ],
-  "algorithm": {
-    "name": "Bubble Sort",
-    "description": "Compare neighbouring numbers. If they're in the wrong order, swap them. Keep going until the list is sorted.",
-    "complexity": "O(n\u00b2)"
-  }
+
+  "algorithms": [
+    {
+      "id": "bubble-sort",
+      "name": "Bubble Sort",
+      "category": "sorting",
+      "type": "bubble-sort",
+      "description": "Compare neighbouring numbers. If they're in the wrong order, swap them. Keep going until the list is sorted.",
+
+      "complexity": {
+        "best": "O(n)",
+        "average": "O(n²)",
+        "worst": "O(n²)",
+        "space": "O(1)"
+      },
+
+      "code": {
+        "language": "JavaScript",
+        "filename": "bubble-sort.js",
+        "lines": [
+          {
+            "number": 1,
+            "text": "function bubbleSort(array) {",
+            "explanation": "Defines the Bubble Sort function and accepts an array."
+          },
+          {
+            "number": 2,
+            "text": "  const items = [...array];",
+            "explanation": "Creates a copy so the original array remains unchanged."
+          },
+          {
+            "number": 3,
+            "text": "  for (let pass = 0; pass < items.length - 1; pass++) {",
+            "explanation": "Starts a pass through the array."
+          },
+          {
+            "number": 4,
+            "text": "    let swapped = false;",
+            "explanation": "Tracks whether any elements were swapped during this pass."
+          },
+          {
+            "number": 5,
+            "text": "    for (let i = 0; i < items.length - pass - 1; i++) {",
+            "explanation": "Moves through neighbouring elements that still need checking."
+          },
+          {
+            "number": 6,
+            "text": "      if (items[i] > items[i + 1]) {",
+            "explanation": "Checks whether the neighbouring elements are in the wrong order."
+          },
+          {
+            "number": 7,
+            "text": "        [items[i], items[i + 1]] = [items[i + 1], items[i]];",
+            "explanation": "Swaps the two elements when the left value is greater."
+          },
+          {
+            "number": 8,
+            "text": "        swapped = true;",
+            "explanation": "Records that a swap happened during this pass."
+          },
+          {
+            "number": 9,
+            "text": "      }",
+            "explanation": "Ends the comparison condition."
+          },
+          {
+            "number": 10,
+            "text": "    }",
+            "explanation": "Ends the inner loop after checking the neighbouring elements."
+          },
+          {
+            "number": 11,
+            "text": "    if (!swapped) break;",
+            "explanation": "Stops early if no swaps happened, because the array is already sorted."
+          },
+          {
+            "number": 12,
+            "text": "  }",
+            "explanation": "Ends the outer loop."
+          },
+          {
+            "number": 13,
+            "text": "  return items;",
+            "explanation": "Returns the sorted array."
+          },
+          {
+            "number": 14,
+            "text": "}"
+          }
+        ]
+      },
+
+      "examples": [
+        [5, 2, 8, 1, 4],
+        [9, 7, 5, 3, 1],
+        [2, 3, 1, 4, 5]
+      ]
+    }
+  ]
 }
