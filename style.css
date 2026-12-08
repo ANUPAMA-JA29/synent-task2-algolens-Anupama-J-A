@@ -469,3 +469,27 @@ h2 { font: 900 clamp(24px, 3vw, 34px)/1.15 "Nunito", sans-serif; letter-spacing:
   color: var(--blue-dark);
   font-weight: 800;
 }
+.preset-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.preset-row label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.preset-row select {
+  padding: 9px 12px;
+  border: 1px solid #dce7f2;
+  border-radius: 9px;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}

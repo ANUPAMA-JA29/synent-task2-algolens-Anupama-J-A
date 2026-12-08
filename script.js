@@ -23,6 +23,7 @@ const elements = {
   codeExplanationText: document.querySelector("#codeExplanationText"),
   arrayArea: document.querySelector("#arrayArea"),
   customInput: document.querySelector("#customInput"),
+  presetSelect: document.querySelector("#presetSelect"),
   stageMessage: document.querySelector("#stageMessage"),
   stepCount: document.querySelector("#stepCount"),
   explanationNumber: document.querySelector("#explanationNumber"),
@@ -55,7 +56,7 @@ async function loadAppData() {
 
     // Load category cards from JSON
     renderCategories(state.data.categories);
-  
+    renderPresets(state.data.presets);
     // Select the first algorithm from JSON
     state.currentAlgorithm = state.data.algorithms?.[0];
 
@@ -203,6 +204,19 @@ function renderCategories(categories) {
   });
 }
 
+function renderPresets(presets) {
+  elements.presetSelect.innerHTML =
+    '<option value="">Choose an example</option>';
+
+  presets.forEach((preset, index) => {
+    const option = document.createElement("option");
+
+    option.value = index;
+    option.textContent = preset.label;
+
+    elements.presetSelect.appendChild(option);
+  });
+}
 // Build a complete history first. Each step stores a snapshot of the array.
 function createBubbleSortSteps(values) {
   const array = [...values];
@@ -453,5 +467,13 @@ document.querySelector("#resetButton").addEventListener("click", () => startNewA
 elements.playButton.addEventListener("click", togglePlay);
 elements.nextButton.addEventListener("click", nextStep);
 elements.previousButton.addEventListener("click", previousStep);
+elements.presetSelect.addEventListener("change", () => {
+  const selectedIndex = elements.presetSelect.value;
 
+  if (selectedIndex === "") return;
+
+  const selectedPreset = state.data.presets[selectedIndex];
+
+  startNewArray(selectedPreset.values);
+});
 loadAppData();
