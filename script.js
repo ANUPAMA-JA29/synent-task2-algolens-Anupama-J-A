@@ -13,6 +13,7 @@ const state = {
 
 const elements = {
   categoryGrid: document.querySelector("#categoryGrid"),
+  algorithmSelect: document.querySelector("#algorithmSelect"),
   workspaceTitle: document.querySelector("#workspaceTitle"),
   workspaceSubtitle: document.querySelector("#workspaceSubtitle"),
   complexityStat: document.querySelector(".stats-row .stat-card:last-child strong"),
@@ -59,13 +60,14 @@ async function loadAppData() {
     renderPresets(state.data.presets);
     // Select the first algorithm from JSON
     state.currentAlgorithm = state.data.algorithms?.[0];
-
+    
     if (!state.currentAlgorithm) {
       throw new Error("No algorithms found in data.json");
     }
-
+   renderAlgorithmOptions(state.data.algorithms);
     // Update the workspace information
     renderAlgorithmInfo(state.currentAlgorithm);
+    
 renderAlgorithmCode(state.currentAlgorithm);   
 
     // Start with the default array
@@ -167,6 +169,30 @@ function renderAlgorithmInfo(algorithm) {
 }
 
 
+function handleAlgorithmChange() {
+  const selectedId = elements.algorithmSelect.value;
+
+  const selectedAlgorithm = state.data.algorithms.find(
+    (algorithm) => algorithm.id === selectedId
+  );
+
+  if (!selectedAlgorithm || selectedAlgorithm.type !== "bubble-sort") {
+    return;
+  }
+
+  stopPlaying();
+
+  state.currentAlgorithm = selectedAlgorithm;
+
+  renderAlgorithmInfo(selectedAlgorithm);
+  renderAlgorithmCode(selectedAlgorithm);
+
+  const example = selectedAlgorithm.examples?.[0] || state.original;
+
+  startNewArray(example);
+}
+
+
 function renderCategories(categories) {
   elements.categoryGrid.innerHTML = categories.map((category) => {
     const isReady = category.status === "available";
@@ -217,6 +243,26 @@ function renderPresets(presets) {
     elements.presetSelect.appendChild(option);
   });
 }
+
+function renderAlgorithmOptions(algorithms) {
+  elements.algorithmSelect.innerHTML = "";
+
+  algorithms.forEach((algorithm) => {
+    const option = document.createElement("option");
+
+    option.value = algorithm.id;
+    option.textContent = algorithm.name;
+
+    // Only enable algorithms with an implemented visualizer
+    if (algorithm.type !== "bubble-sort") {
+      option.disabled = true;
+      option.textContent += " (Coming soon)";
+    }
+
+    elements.algorithmSelect.appendChild(option);
+  });
+}
+
 // Build a complete history first. Each step stores a snapshot of the array.
 function createBubbleSortSteps(values) {
   const array = [...values];
@@ -476,4 +522,8 @@ elements.presetSelect.addEventListener("change", () => {
 
   startNewArray(selectedPreset.values);
 });
+elements.algorithmSelect.addEventListener(
+  "change",
+  handleAlgorithmChange
+);
 loadAppData();
